@@ -65,7 +65,9 @@ class PlaceControllerImplTest {
   static void stubGwt() {
     DomGlobal.console = new Console() {
       @Override
-      public void log(final Object... args) {}
+      public void log(final Object... args) {
+        // Tests ignore log output.
+      }
     };
     GWT.setBridge(new ReflectionBinderBridge());
   }
@@ -382,6 +384,8 @@ class PlaceControllerImplTest {
     }
 
     @Override
-    public void log(final String message, final Throwable e) {}
+    public void log(final String message, final Throwable e) {
+      // Tests ignore log output.
+    }
   }
 }

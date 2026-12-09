@@ -49,7 +49,9 @@ class CommandEventBusTest {
   static void stubConsole() {
     DomGlobal.console = new Console() {
       @Override
-      public void log(final Object... args) {}
+      public void log(final Object... args) {
+        // Tests ignore log output.
+      }
     };
   }
 
