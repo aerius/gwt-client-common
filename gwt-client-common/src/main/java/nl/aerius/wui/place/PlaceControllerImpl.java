@@ -45,6 +45,7 @@ public class PlaceControllerImpl implements PlaceController {
     this.resolver = resolver;
 
     EVENT_BINDER.bindEventHandlers(this, eventBus);
+    eventBus.addHandler(PlaceChangeStep.TYPE, this);
   }
 
   @Override
@@ -62,6 +63,11 @@ public class PlaceControllerImpl implements PlaceController {
     goTo(c.getValue());
   }
 
+  @EventHandler
+  public void onPlaceChangeCommand(final PlaceChangeCommand c) {
+    previousPlace = getPlace();
+  }
+
   @Override
   public void goTo(final Place place) {
     final Place current = getPlace();
@@ -73,21 +79,26 @@ public class PlaceControllerImpl implements PlaceController {
   @Override
   public void goTo(final Place requested, final boolean silent) {
     final Place place = resolver.resolve(requested);
-    previousPlace = getPlace();
-    final Place futureWhere = place;
-
     final PlaceChangeCommand command = new PlaceChangeCommand(place, silent);
+    final PlaceChangeStep change = new PlaceChangeStep(() -> {
+      eventBus.fireEvent(command);
+      eventBus.fireEvent(new PlaceChangeStep(() -> finish(command, place)));
+    });
 
-    eventBus.fireEvent(command);
+    eventBus.fireEvent(change);
+    // Inside a running command the step above waits, so queue the place change here to keep its turn.
+    change.run();
+  }
 
+  private void finish(final PlaceChangeCommand command, final Place place) {
     if (command.isRedirected()) {
-      eventBus.fireEvent(new PlaceChangeRequestCommand(command.getRedirect()));
+      goTo(command.getRedirect());
       command.silence();
       return;
     }
 
     if (!command.isCancelled()) {
-      where = futureWhere;
+      where = place;
     }
 
     // Even fire if silent.

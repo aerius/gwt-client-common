@@ -16,10 +16,10 @@
  */
 package nl.aerius.geo.command;
 
-import nl.aerius.wui.event.SimpleGenericEvent;
 import nl.aerius.geo.domain.IsLayer;
+import nl.aerius.wui.command.SimpleStatelessCommand;
 
-public class LayerVisibilityToggleCommand extends SimpleGenericEvent<IsLayer<?>> {
+public class LayerVisibilityToggleCommand extends SimpleStatelessCommand<IsLayer<?>> {
   public LayerVisibilityToggleCommand(final IsLayer<?> layer) {
     super(layer);
   }

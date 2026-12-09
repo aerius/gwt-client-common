@@ -26,18 +26,18 @@ import nl.aerius.wui.util.ExceptionHelper;
  */
 public class GuardedEventBus extends CommandEventBus {
   @Override
-  protected void tryInnerFire(final boolean enforce, final Event<?> event) {
+  protected void tryInnerFire(final Event<?> event) {
     try {
-      super.tryInnerFire(enforce, event);
+      super.tryInnerFire(event);
     } catch (final Exception e) {
       ExceptionHelper.reportUltimateUncaughtException(this, e);
     }
   }
 
   @Override
-  protected void tryInnerFireFromSource(final boolean enforce, final Event<?> event, final Object source) {
+  protected void tryInnerFireFromSource(final Event<?> event, final Object source) {
     try {
-      super.tryInnerFireFromSource(enforce, event, source);
+      super.tryInnerFireFromSource(event, source);
     } catch (final Exception e) {
       ExceptionHelper.reportUltimateUncaughtException(this, e);
     }

@@ -27,6 +27,9 @@ import com.google.web.bindery.event.shared.Event;
  *
  * The event following the command can be silenced by setting the silence value to true.
  *
+ * Commands run one at a time, in the order they were fired.
+ * A command fired while another command runs waits until that command, its event and all handlers of that event are done.
+ *
  * @param <H> The corresponding event class.
  */
 public interface Command<H extends Event<?>> {
