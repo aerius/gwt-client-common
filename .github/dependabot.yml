@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directories:
+      - "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      maven-minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "patch"
+          - "minor"
+    ignore:
+      # Ignore changes to "guice". 7.x doesn't work with GWT gin (see bom/pom.xml)
+      - dependency-name: "com.google.inject*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
